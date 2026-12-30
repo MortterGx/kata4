@@ -1,43 +1,28 @@
-# Kata 4 · Cliente HTTP
+# Kata 4 · Servicio web con Javalin
 
-Consultar un servicio HTTP de usuarios y convertir su respuesta a un objeto Java.
+Crear un servicio web pequeño con Javalin, rutas HTTP y respuestas JSON.
+
+## Objetivo
+
+- Publicar al menos una operación mediante una ruta HTTP de Javalin.
+- Leer parámetros de ruta, consulta o cuerpo según la operación.
+- Si la petición trae JSON, convertirlo a objetos Java con Gson.
+- Validar los datos y devolver el estado adecuado, como 400 para entrada inválida o 404 para un recurso inexistente.
+- Responder con JSON serializado con Gson e indicar `application/json`.
+- Mantener el modelo y los casos de uso separados de Javalin y Gson.
 
 ## Entorno
 
 JDK 17 y Maven 3.9 o compatible. Abre `pom.xml` en IntelliJ IDEA y selecciona JDK 17.
 
-## Compilar y ejecutar
+## Estado
 
-```powershell
-mvn clean test
-mvn exec:java
-```
-
-La clase de entrada es `software.ulpgc.katas.Main`.
-
-## Ejecución
-En una terminal inicia el servicio local con `mvn exec:java -Dexec.mainClass=software.ulpgc.katas.DemoServer`.
-En otra ejecuta `mvn exec:java`. El cliente acepta URL base e identificador, por ejemplo
-`mvn exec:java -Dexec.args="http://127.0.0.1:8080/ 1"`.
-GET /users/1 devuelve un usuario y otros identificadores devuelven 404.
-Una URL no disponible o un JSON incompleto producen un mensaje de error.
-
-## Estructura
-
-- `src/main/java` contiene `DemoServer`, `HttpUserService`, `Main`, `User`, `UserMapper`, `UserService`.
-- `src/main/resources` contiene los datos de ejemplo cuando se necesitan.
-- `src/test/java` contiene las pruebas JUnit.
-
-## Estado y repeticiones
-
-La raíz de `develop` contiene un proyecto base preparado con asistencia para estudiar la kata. No es todavía la versión final de entrega: faltan las repeticiones personales de Miguel en sesiones separadas, con registro de tiempo, errores, atajos y ayuda recibida.
-
-Cuando se realicen, se enlazarán aquí como `repeticiones-personales/01`, `02` y `03`. La integración en `main` se hará al cerrar la kata, tras el vídeo y la clonación limpia final.
+Proyecto base en `develop` para preparar la kata. La base actual todavía es un cliente HTTP, así que hay que rehacerla como servicio Javalin antes de mis repeticiones personales. Aún faltan esas repeticiones, el vídeo y la verificación final desde una clonación limpia antes de pasar a `main`.
 
 ## Verificación
 
-El proyecto base de la raíz pasó sus pruebas con JDK 17 según la verificación registrada al prepararlo. La verificación final se repetirá desde una clonación limpia antes de integrar en `main`.
+Pendiente para la versión oficial: petición válida por operación, estado y cuerpo JSON esperados, petición inválida con su error y comprobación del cambio si se crea o actualiza un recurso. La base anterior se probó con JDK 17 ejecutando `mvn clean test` y `mvn exec:java`.
 
 ## Vídeo
 
-Pendiente de grabar y enlazar un vídeo propio de hasta 7 minutos.
+Pendiente de grabar y enlazar.
