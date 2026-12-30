@@ -1,42 +1,43 @@
-# kata4 de IS2: cliente HTTP
+# Kata 4 · Cliente HTTP
 
-## Objetivo
-
-Consumir una API HTTP, transformar la respuesta JSON y presentarla separando puerto, adaptador HTTP, mapper y consola.
-
-## Estado
-
-Estructura base inicial. La implementación se desarrollará en repeticiones personales guiadas, con commits durante cada sesión y vídeo de máximo 7 minutos enlazado al cerrar la kata.
+Consultar un servicio HTTP de usuarios y convertir su respuesta a un objeto Java.
 
 ## Entorno
 
-- JDK 17
-- Maven
-- JUnit Jupiter 5.11.4
-- Gson 2.15.0
+JDK 17 y Maven 3.9 o compatible. Abre `pom.xml` en IntelliJ IDEA y selecciona JDK 17.
 
-## Compilación y ejecución
+## Compilar y ejecutar
 
-```bash
-mvn test
+```powershell
+mvn clean test
 mvn exec:java
 ```
 
+La clase de entrada es `software.ulpgc.katas.Main`.
+
+## Ejecución
+En una terminal inicia el servicio local con `mvn exec:java -Dexec.mainClass=software.ulpgc.katas.DemoServer`.
+En otra ejecuta `mvn exec:java`. El cliente acepta URL base e identificador, por ejemplo
+`mvn exec:java -Dexec.args="http://127.0.0.1:8080/ 1"`.
+GET /users/1 devuelve un usuario y otros identificadores devuelven 404.
+Una URL no disponible o un JSON incompleto producen un mensaje de error.
+
 ## Estructura
 
-- `src/main/java/software/ulpgc`: código principal.
-- `src/main/resources`: recursos de ejemplo.
-- `src/test/java/software/ulpgc`: tests.
-- `src/test/resources`: datos de prueba.
+- `src/main/java` contiene `DemoServer`, `HttpUserService`, `Main`, `User`, `UserMapper`, `UserService`.
+- `src/main/resources` contiene los datos de ejemplo cuando se necesitan.
+- `src/test/java` contiene las pruebas JUnit.
 
 ## Repeticiones
 
-Pendientes de realizar en sesiones separadas y registrar con fecha, duración, errores, atajos y ayuda recibida.
+`repeticiones/01` y `repeticiones/02` son proyectos Maven independientes.
+La versión final está en la raíz. Las variantes se prepararon con asistencia.
+Para verificar una variante, entra en su carpeta y ejecuta `mvn clean test`.
 
 ## Verificación
 
-Pendiente de completar con salidas reales de `Main`, tests y clonación limpia final.
+La versión raíz pasó 2 pruebas con JDK 17. También se verificaron las dos variantes.
 
 ## Vídeo
 
-Pendiente de grabar, subir y enlazar.
+Pendiente de grabar y enlazar un vídeo propio de hasta 7 minutos.
